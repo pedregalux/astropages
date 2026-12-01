@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+
+const recent = posts.slice(0, 4);
+
+const features = [
+  {
+    icon: '📝',
+    title: 'Contenido en Markdown',
+    description: 'Cada post es un archivo Markdown con frontmatter validado por un schema de Zod.',
+  },
+  {
+    icon: '🎨',
+    title: 'Tailwind CSS 4',
+    description: 'Estilos utilitarios y el plugin de tipografía, sin hojas de estilo dispersas.',
+  },
+  {
+    icon: '🖱️',
+    title: 'Editable con Pages CMS',
+    description: 'El archivo .pages.yml define los campos que se pueden editar desde el navegador.',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="relative overflow-hidden border-b border-slate-800 bg-slate-950 text-white">
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_32rem_at_75%_-15%,rgba(56,189,248,0.28),transparent)]"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.07)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+    >
+    </div>
+
+    <div class="relative mx-auto max-w-4xl px-4 py-24 sm:px-6 sm:py-32">
+      <p
+        class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-sky-300"
+      >
+        <span class="size-1.5 rounded-full bg-sky-400"></span>
+        Astro · Tailwind CSS · Pages CMS
+      </p>
+
+      <h1 class="max-w-2xl text-4xl font-bold tracking-tight sm:text-6xl">
+        Un blog <span class="text-sky-400">simple</span>, editable sin tocar código.
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+        Página de about, estructura de posts y contenido gestionado desde GitHub. La base perfecta
+        para empezar a escribir.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a
+          href="/posts/"
+          class="rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+        >
+          Ver los posts
+        </a>
+        <a
+          href="/about/"
+          class="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
+        >
+          Sobre el proyecto
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900">Últimos posts</h2>
+        <p class="mt-1 text-sm text-slate-500">
+          {posts.length} {posts.length === 1 ? 'post publicado' : 'posts publicados'} hasta ahora.
+        </p>
+      </div>
+      <a href="/posts/" class="text-sm font-medium text-sky-600 transition hover:text-sky-700">
+        Ver todos →
+      </a>
+    </div>
+
+    {
+      recent.length > 0 ? (
+        <div class="grid gap-5 sm:grid-cols-2">
+          {recent.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <p class="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">
+          Todavía no hay posts publicados. Crea uno en <code>src/content/posts/</code> o desde Pages
+          CMS.
+        </p>
+      )
+    }
+  </section>
+
+  <section class="border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900">Cómo está montado</h2>
+      <p class="mt-1 text-sm text-slate-500">Tres piezas, cada una con una responsabilidad clara.</p>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-3">
+        {
+          features.map((feature) => (
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <span class="text-2xl" aria-hidden="true">
+                {feature.icon}
+              </span>
+              <h3 class="mt-4 font-semibold text-slate-900">{feature.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{feature.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

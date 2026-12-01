@@ -1,0 +1,42 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const about = await getEntry('pages', 'about');
+
+if (!about) {
+  throw new Error('No se encontró la página about en src/content/pages/about.md');
+}
+
+const { Content } = await render(about);
+---
+
+<BaseLayout title={about.data.title} description={about.data.description}>
+  <header class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-sky-600">About</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900">{about.data.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">{about.data.description}</p>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div class="prose prose-slate max-w-none prose-headings:tracking-tight prose-a:text-sky-600 prose-a:underline-offset-2 prose-code:rounded prose-code:bg-slate-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none">
+      <Content />
+    </div>
+
+    <aside class="mt-12 rounded-2xl bg-slate-950 p-8 text-white">
+      <h2 class="text-xl font-semibold tracking-tight">¿Quieres verlo en acción?</h2>
+      <p class="mt-2 max-w-lg text-sm leading-relaxed text-slate-300">
+        Todos los posts están escritos en Markdown y se pueden editar desde Pages CMS sin salir del
+        navegador.
+      </p>
+      <a
+        href="/posts/"
+        class="mt-6 inline-flex rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+      >
+        Leer los posts →
+      </a>
+    </aside>
+  </div>
+</BaseLayout>

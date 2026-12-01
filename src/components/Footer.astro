@@ -1,0 +1,16 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-slate-50">
+  <div
+    class="mx-auto flex max-w-4xl flex-col gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+  >
+    <p>© {year} astro · cms. Hecho con Astro y Tailwind CSS.</p>
+    <p class="flex gap-3">
+      <a class="transition hover:text-slate-900" href="https://astro.build" rel="noopener">Astro</a>
+      <a class="transition hover:text-slate-900" href="https://tailwindcss.com" rel="noopener">Tailwind</a>
+      <a class="transition hover:text-slate-900" href="https://pagescms.org" rel="noopener">Pages CMS</a>
+    </p>
+  </div>
+</footer>

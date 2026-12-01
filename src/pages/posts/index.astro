@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+---
+
+<BaseLayout
+  title="Posts"
+  description="Todos los posts publicados del blog: notas, tutoriales y experimentos."
+>
+  <header class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-sky-600">Archivo</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900">Posts</h1>
+      <p class="mt-3 max-w-xl text-slate-600">
+        Notas, tutoriales y experimentos. Todo el contenido vive en Markdown dentro de
+        <code class="rounded bg-slate-200/70 px-1.5 py-0.5 text-sm">src/content/posts/</code>.
+      </p>
+
+      {
+        tags.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li>
+                <a
+                  href={`/tags/${tag}/`}
+                  class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-sky-300 hover:text-sky-700"
+                >
+                  #{tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </header>
+
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    {
+      posts.length > 0 ? (
+        <div class="grid gap-5 sm:grid-cols-2">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <p class="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">
+          No hay posts publicados todavía.
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>
